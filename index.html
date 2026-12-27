@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="RC Tally - tech, renovation, and cleaning (homes, offices, dental, medical and spa) based in Tallahassee, serving North Florida and South Georgia. Call (850) 300-0770.">
+<meta property="og:title" content="RC Tally">
+<meta property="og:description" content="Tech, renovation, and cleaning in Tallahassee, North Florida, and South Georgia.">
+<meta property="og:image" content="https://rctally.com/img/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/logo-icon.png">
 <title>RC Tally</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,12 +121,7 @@ body{padding-inline:20px}
 .nav a:hover{background:var(--purple-soft); color:var(--purple)}
 
 /* --- LOGO SLOT: swap the inner markup for <img class="logo-img" src="..."> --- */
-.logo-slot{
-  display:grid; place-content:center; gap:.1rem; text-align:center;
-  min-width:150px; height:54px; padding:.3rem .8rem;
-  border:1.5px dashed var(--line-strong); border-radius:10px;
-  background:var(--slot); color:var(--muted);
-}
+
 .logo-img{height:52px; width:auto}
 
 @media (max-width:620px){
@@ -134,19 +134,7 @@ body{padding-inline:20px}
 /* ============================================================
    5. IMAGE PLACEHOLDERS — replace each .slot with an <img>
    ============================================================ */
-.slot{
-  position:relative; width:100%; aspect-ratio:var(--ar,4/3);
-  display:grid; place-content:center; gap:.3rem; text-align:center; padding:1rem;
-  border:1.5px dashed var(--line-strong); border-radius:12px;
-  background-color:var(--slot);
-  background-image:repeating-linear-gradient(45deg,transparent 0 11px,rgba(86,0,130,.06) 11px 22px);
-  color:var(--muted);
-}
-.slot-label{
-  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
-  font-weight:700; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase;
-}
-.slot-hint{font-size:.72rem; opacity:.85}
+
 
 /* ============================================================
    6. ABOUT
@@ -155,19 +143,12 @@ body{padding-inline:20px}
   display:grid; grid-template-columns:1.25fr .85fr; gap:clamp(2rem,4vw,3.5rem); align-items:start;
 }
 .about-copy>*+*{margin-top:1.1rem}
-.facts{list-style:none; margin:1.6rem 0 0; padding:0; display:grid; gap:.55rem}
-.facts li{display:flex; gap:.6rem; align-items:flex-start; font-weight:500}
-.facts li::before{
-  content:""; flex:none; width:9px; height:9px; margin-top:.55rem;
-  border-radius:50%; background:var(--purple);
-}
 .founder{margin:0; display:grid; gap:0; position:sticky; top:8rem}
 .founder-caption{
   background:var(--surface); border:1px solid var(--line); border-top:none;
   border-radius:0 0 12px 12px; padding:1rem 1.1rem;
   display:grid; gap:.15rem; box-shadow:var(--shadow);
 }
-.founder .slot{border-radius:12px 12px 0 0; border-bottom-style:solid; border-bottom-color:var(--line)}
 .role{
   font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
   font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--purple);
@@ -189,14 +170,9 @@ body{padding-inline:20px}
   transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .service:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--line-strong)}
-.service .slot{border:none; border-radius:0; border-bottom:1px solid var(--line)}
 .service-body{padding:1.1rem 1.2rem 1.4rem; display:grid; gap:.45rem}
 .service p{color:var(--muted); font-size:.94rem}
 .service.wide{grid-column:1 / -1; flex-direction:row; align-items:stretch}
-.service.wide .slot{
-  flex:0 0 40%; aspect-ratio:auto; min-height:230px;
-  border-bottom:none; border-right:1px solid var(--line);
-}
 .service.wide .service-body{flex:1; align-content:center; padding:1.7rem 1.9rem; gap:.6rem}
 .service.wide h3{font-size:1.35rem}
 .service.wide p{font-size:1rem; max-width:52ch}
@@ -209,10 +185,6 @@ body{padding-inline:20px}
 }
 @media (max-width:700px){
   .service.wide{flex-direction:column}
-  .service.wide .slot{
-    flex:auto; aspect-ratio:4/3; min-height:0;
-    border-right:none; border-bottom:1px solid var(--line);
-  }
   .service.wide .service-body{padding:1.1rem 1.2rem 1.4rem}
 }
 
@@ -221,7 +193,6 @@ body{padding-inline:20px}
    ============================================================ */
 #contact{background:var(--surface-2); margin-inline:-20px; padding-inline:20px}
 .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,4vw,3.5rem); align-items:start}
-.contact-lines{display:grid; gap:1rem}
 .contact-card{
   background:var(--surface); border:1px solid var(--line); border-radius:12px;
   padding:1.25rem; display:grid; gap:.7rem; justify-items:start;
@@ -239,36 +210,8 @@ body{padding-inline:20px}
 /* ============================================================
    9. GALLERY CAROUSEL
    ============================================================ */
-.carousel{position:relative; margin-top:.5rem}
+
 .viewport{overflow:hidden; border-radius:14px; background:var(--slot)}
-.track{display:flex; transition:transform .45s cubic-bezier(.4,0,.2,1)}
-.slide{flex:0 0 100%; min-width:0}
-.slide .slot{border-radius:0; border:none; aspect-ratio:16/9}
-.arrow{
-  position:absolute; top:50%; transform:translateY(-50%); z-index:3;
-  width:48px; height:48px; border-radius:50%; cursor:pointer;
-  border:none; background:var(--purple); color:var(--on-purple);
-  font-size:1.6rem; line-height:1; display:grid; place-content:center;
-  box-shadow:var(--shadow-purple); transition:background .15s ease, transform .15s ease;
-}
-.arrow:hover{background:var(--purple-deep); transform:translateY(-50%) scale(1.07)}
-.arrow.prev{left:12px} .arrow.next{right:12px}
-.gallery-foot{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:1rem; flex-wrap:wrap; margin-top:1.1rem;
-}
-.caption{font-weight:500}
-.counter{color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums}
-.dots{display:flex; gap:.45rem}
-.dot{
-  width:10px; height:10px; padding:0; border-radius:50%; cursor:pointer;
-  border:1.5px solid var(--line-strong); background:transparent;
-}
-.dot[aria-current="true"]{background:var(--purple); border-color:var(--purple)}
-@media (max-width:600px){
-  .arrow{width:40px; height:40px; font-size:1.25rem}
-  .arrow.prev{left:8px} .arrow.next{right:8px}
-}
 @media (prefers-reduced-motion: reduce){
   .track,.service,.btn,.arrow{transition:none}
 }
@@ -298,7 +241,6 @@ body{padding-inline:20px}
   flex:0 0 40%; width:auto; aspect-ratio:auto; min-height:240px;
   align-self:stretch; border-bottom:none; border-right:1px solid var(--line);
 }
-.slide-img{width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
 @media (max-width:700px){
   .service.wide .card-img{
     flex:auto; width:100%; aspect-ratio:4/3; min-height:0;
@@ -316,7 +258,6 @@ body{padding-inline:20px}
   font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
   font-weight:700; font-size:1.1rem; letter-spacing:-.01em;
 }
-.area-list{color:var(--muted); font-size:.93rem}
 
 /* ---- logo ---- */
 .foot-logo{height:92px; width:auto; margin-bottom:.7rem}
@@ -363,19 +304,11 @@ body{padding-inline:20px}
 .mv-card .eyebrow{margin-bottom:.7rem}
 .mv-text{font-size:1.08rem; line-height:1.6}
 @media (max-width:720px){ .mv{grid-template-columns:1fr} }
-.signoff{
-  margin-top:clamp(2.5rem,5vw,3.5rem); padding-top:clamp(2rem,4vw,2.75rem);
-  border-top:1px solid var(--line); display:grid; gap:.45rem; justify-items:center; text-align:center;
-}
-.signoff-name{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:1.3rem; font-weight:700}
-.signoff-line{color:var(--purple); font-weight:500; font-size:1.05rem; text-wrap:balance}
 
 /* ---- founder card: photo + name + bio as one piece ---- */
 .founder{position:static; border-radius:12px; box-shadow:var(--shadow)}
 .founder .founder-caption{border-radius:0 0 12px 12px; box-shadow:none}
 @media (max-width:820px){ .founder{max-width:480px} }
-
-.btn-founder{margin-top:.85rem; font-size:.92rem; padding:.75rem 1rem}
 
 /* ---- founder page ---- */
 .back-link{
@@ -398,12 +331,6 @@ body{padding-inline:20px}
 .hero-copy>*+*{margin-top:1.1rem}
 .hero h1{font-size:clamp(2rem,4.2vw,2.9rem)}
 .hero-copy .btn-row{margin-top:1.8rem}
-.hero-img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px; box-shadow:var(--shadow)}
-.hero-facts{list-style:none; margin:1.6rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem}
-.hero-facts li{
-  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:.84rem; font-weight:600;
-  color:var(--purple); background:var(--purple-soft); border-radius:999px; padding:.42rem .9rem;
-}
 @media (max-width:820px){ .hero-grid{grid-template-columns:1fr} }
 
 /* main page founder card without the photo */
@@ -489,7 +416,7 @@ body{padding-inline:20px}
 .div-tile:hover{transform:translateX(4px); box-shadow:var(--shadow)}
 .div-tile.div-cleaning{--line-strong:#C4A6D3}
 @media (prefers-reduced-motion: reduce){ .div-tile{transition:none} }
-.fp-copy a{color:var(--purple); font-weight:600}
+.fp-copy p a{color:var(--purple); font-weight:600}
 
 /* ============================================================
    DARK MODE — switched with the button in the top bar
@@ -599,6 +526,32 @@ body{padding-inline:20px}
 @media (max-width:560px){
   .service .card-img, .service.wide .card-img{aspect-ratio:16/9}
 }
+
+/* ---- trimmed spacing, compact phone cards, coming-soon panel ---- */
+.section{padding-block:clamp(2.75rem,5vw,4.25rem)}
+.section-head{margin-bottom:clamp(1.4rem,3vw,2rem)}
+.contact-grid{align-items:center}
+#gallery{padding-top:0}
+.soon{
+  display:grid; gap:.6rem; justify-items:center; text-align:center;
+  padding:clamp(2rem,5vw,3rem) 1.25rem; border:1.5px dashed var(--line-strong); border-radius:16px;
+}
+.soon p{color:var(--muted)}
+.soon-tag{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:.8rem; font-weight:700;
+  color:var(--purple); background:var(--purple-soft); border-radius:999px; padding:.35rem .9rem;
+}
+@media (max-width:560px){
+  .svc-grid{gap:.8rem}
+  .service, .service.wide{flex-direction:row}
+  .service .card-img, .service.wide .card-img{
+    flex:0 0 36%; width:36%; min-height:0; aspect-ratio:auto;
+    border-bottom:none; border-right:1px solid var(--line);
+  }
+  .service .service-body, .service.wide .service-body{flex:1; padding:.95rem 1rem; gap:.3rem; align-content:center}
+  .service h3, .service.wide h3{font-size:1.05rem}
+  .service p, .service.wide p{font-size:.9rem; line-height:1.45}
+}
 </style>
 <script>
 /* light / dark switch: light by default, remembers the visitor's choice */
@@ -680,8 +633,7 @@ document.addEventListener("click", function (e) {
       <div class="hero-copy">
         <p class="eyebrow">Welcome to RC Tally</p>
         <h1>Tech, renovation, and cleaning &mdash; all under one name.</h1>
-        <p class="lede">RC Tally is a locally owned Tallahassee company with three divisions. One name and
-          one phone number for the work your home or business needs.</p>
+        <p class="lede">A locally owned Tallahassee company. One phone number for the work your home or business needs.</p>
         <div class="btn-row">
           <a class="btn" href="#contact">Get a free quote</a>
           <a class="btn ghost" href="tel:+18503000770">Call (850) 300-0770</a>
@@ -740,20 +692,6 @@ document.addEventListener("click", function (e) {
       </div>
     </div>
 
-    <div class="wrap mv">
-      <div class="mv-card">
-        <h3 class="mv-title">Our Mission</h3>
-        <p class="mv-text">To provide dependable, high-quality cleaning and property services while
-          building lasting relationships with our clients and creating opportunities for the people
-          who work alongside us.</p>
-      </div>
-      <div class="mv-card">
-        <h3 class="mv-title">Our Vision</h3>
-        <p class="mv-text">To grow RC Tally into a trusted name in commercial cleaning and property
-          services while never losing the values that built the company: hard work, integrity,
-          excellence, and service.</p>
-      </div>
-    </div>
 
   </section>
 
@@ -765,7 +703,7 @@ document.addEventListener("click", function (e) {
           <p class="eyebrow">RC Tally Tech</p>
           <h2>Technology that just works.</h2>
         </div>
-        <p class="lede">Setup and support for the computers, networks, and sound systems your home, business, or church runs on.</p>
+        <p class="lede">Setup and support for your home, business, or church.</p>
       </div>
       <div class="svc-grid">
           <article class="service">
@@ -773,7 +711,7 @@ document.addEventListener("click", function (e) {
                  alt="Tidy desk with a new monitor, laptop, keyboard, and mouse set up">
             <div class="service-body">
               <h3>Computer Setup</h3>
-              <p>New computers set up, updated, and ready to use, with your files and accounts in place.</p>
+              <p>New computers set up, updated, and ready to use.</p>
             </div>
           </article>
           <article class="service">
@@ -781,7 +719,7 @@ document.addEventListener("click", function (e) {
                  alt="Wi-Fi router and network switch on a wall shelf with neatly bundled cables">
             <div class="service-body">
               <h3>Wi&#8209;Fi &amp; Networking</h3>
-              <p>Reliable internet coverage across your home or office, from routers to cabling.</p>
+              <p>Reliable internet across your home or office.</p>
             </div>
           </article>
           <article class="service">
@@ -789,7 +727,7 @@ document.addEventListener("click", function (e) {
                  alt="Sound mixing board facing the stage of a church auditorium">
             <div class="service-body">
               <h3>Church Sound &amp; Tech</h3>
-              <p>Sound systems, microphones, mixers, and screens set up so every service is heard and seen.</p>
+              <p>Sound systems, microphones, mixers, and screens.</p>
             </div>
           </article>
           <article class="service">
@@ -797,7 +735,7 @@ document.addEventListener("click", function (e) {
                  alt="Bright office with workstations, monitors, and desk phones">
             <div class="service-body">
               <h3>Business Tech Support</h3>
-              <p>Help for small offices with equipment, accounts, and everyday tech problems.</p>
+              <p>Help with equipment, accounts, and everyday tech problems.</p>
             </div>
           </article>
       </div>
@@ -815,7 +753,7 @@ document.addEventListener("click", function (e) {
           <p class="eyebrow">RC Tally Renovation</p>
           <h2>Remodels and repairs, done right.</h2>
         </div>
-        <p class="lede">From updating a single room to larger property projects, we handle the work so your space is ready to use.</p>
+        <p class="lede">From a single room to larger property projects.</p>
       </div>
       <div class="svc-grid">
           <article class="service">
@@ -823,7 +761,7 @@ document.addEventListener("click", function (e) {
                  alt="Remodeled white kitchen with stone counters and tile backsplash">
             <div class="service-body">
               <h3>Kitchen &amp; Bath Remodeling</h3>
-              <p>Updated cabinets, counters, fixtures, and finishes for the rooms you use most.</p>
+              <p>New cabinets, counters, fixtures, and finishes.</p>
             </div>
           </article>
           <article class="service">
@@ -831,7 +769,7 @@ document.addEventListener("click", function (e) {
                  alt="New wood-look plank flooring in a sunny room">
             <div class="service-body">
               <h3>Flooring</h3>
-              <p>New floors installed or old ones repaired, from tile to vinyl plank.</p>
+              <p>Tile, vinyl plank, and more, installed or repaired.</p>
             </div>
           </article>
           <article class="service">
@@ -839,7 +777,7 @@ document.addEventListener("click", function (e) {
                  alt="Room being painted, with a fresh blue wall, ladder, and paint tray">
             <div class="service-body">
               <h3>Painting &amp; Drywall</h3>
-              <p>Interior painting, drywall patching, and finish work that looks clean and even.</p>
+              <p>Interior painting, patching, and finish work.</p>
             </div>
           </article>
           <article class="service">
@@ -847,7 +785,7 @@ document.addEventListener("click", function (e) {
                  alt="Cordless drill, level, and hand tools on a wooden workbench">
             <div class="service-body">
               <h3>Repairs &amp; Property Upkeep</h3>
-              <p>Fixes and maintenance for homes, rentals, and commercial properties.</p>
+              <p>Maintenance for homes, rentals, and businesses.</p>
             </div>
           </article>
       </div>
@@ -866,67 +804,60 @@ document.addEventListener("click", function (e) {
           <h2>What we clean</h2>
           <p class="tagline section-tagline">You Rest! We Clean!</p>
         </div>
-        <p class="lede">Homes, offices, and clinical spaces. Pick the one that fits, or call and
-          we&rsquo;ll put together a plan for your space.</p>
+        <p class="lede">Homes, offices, and clinical spaces.</p>
       </div>
 
       <div class="svc-grid">
         <article class="service">
-          <img class="card-img" src="img/home-cleaning.jpg" alt="Bright, tidy living room with a vacuum ready on the rug and cleaning supplies on the coffee table">
+          <img class="card-img" src="img/home-cleaning.jpg" loading="lazy" alt="Bright, tidy living room with a vacuum ready on the rug and cleaning supplies on the coffee table">
           <div class="service-body">
             <h3>Recurring Home Cleaning</h3>
-            <p>Weekly, biweekly, or monthly upkeep on a set schedule. Kitchens, baths, floors,
-              dusting, trash &mdash; the whole rotation.</p>
+            <p>Weekly, biweekly, or monthly, on a set schedule.</p>
           </div>
         </article>
 
         <article class="service">
-          <img class="card-img" src="img/deep-cleaning.jpg" alt="Spotless kitchen with a freshly cleaned oven open after a deep clean">
+          <img class="card-img" src="img/deep-cleaning.jpg" loading="lazy" alt="Spotless kitchen with a freshly cleaned oven open after a deep clean">
           <div class="service-body">
             <h3>Deep Cleaning</h3>
-            <p>The reset. Baseboards, vents, grout, inside the oven and fridge, behind and under
-              the things that normally get skipped.</p>
+            <p>Baseboards, vents, grout, and inside the oven and fridge.</p>
           </div>
         </article>
 
         <article class="service">
-          <img class="card-img" src="img/move-out.jpg" alt="Empty apartment with polished hardwood floors and wiped-down closet shelves">
+          <img class="card-img" src="img/move-out.jpg" loading="lazy" alt="Empty apartment with polished hardwood floors and wiped-down closet shelves">
           <div class="service-body">
             <h3>Move-In / Move-Out</h3>
-            <p>Empty-unit cleans for tenants, landlords, and realtors. Cabinets, closets, and
-              appliances cleaned inside and out.</p>
+            <p>Empty homes cleaned for tenants, landlords, and realtors.</p>
           </div>
         </article>
 
         <article class="service">
-          <img class="card-img" src="img/office.jpg" alt="Modern office cleaned after hours with a janitorial cart in the aisle">
+          <img class="card-img" src="img/office.jpg" loading="lazy" alt="Modern office cleaned after hours with a janitorial cart in the aisle">
           <div class="service-body">
             <h3>Office &amp; Commercial</h3>
-            <p>After-hours cleaning for offices, salons, clinics, and retail. Restocking and
-              trash-out included on every visit.</p>
+            <p>After-hours cleaning for offices, salons, and retail.</p>
           </div>
         </article>
 
         <article class="service">
-          <img class="card-img" src="img/post-construction.jpg" alt="Newly built interior cleaned and dust-free after construction">
+          <img class="card-img" src="img/post-construction.jpg" loading="lazy" alt="Newly built interior cleaned and dust-free after construction">
           <div class="service-body">
             <h3>Post-Construction</h3>
-            <p>Fine dust removal, sticker and adhesive cleanup, window and fixture polish so the
-              space is ready to hand over.</p>
+            <p>Dust, stickers, and adhesive cleared so it&rsquo;s ready to use.</p>
           </div>
         </article>
 
         <article class="service">
-          <img class="card-img" src="img/windows.jpg" alt="Squeegee leaving a streak-free stripe across a residential window">
+          <img class="card-img" src="img/windows.jpg" loading="lazy" alt="Squeegee leaving a streak-free stripe across a residential window">
           <div class="service-body">
             <h3>Windows &amp; Pressure Washing</h3>
-            <p>Interior and exterior glass, plus driveways, walkways, and siding washed down to
-              the original color.</p>
+            <p>Windows, driveways, walkways, and siding.</p>
           </div>
         </article>
 
         <article class="service wide">
-          <img class="card-img" src="img/gallery-facilities.jpg" alt="Spotless dental operatory with a sanitized chair and instrument tray">
+          <img class="card-img" src="img/gallery-facilities.jpg" loading="lazy" alt="Spotless dental operatory with a sanitized chair and instrument tray">
           <div class="service-body">
             <h3>Dental, Medical &amp; Spa Facilities</h3>
             <div class="tags">
@@ -934,46 +865,24 @@ document.addEventListener("click", function (e) {
               <span class="tag">Medical</span>
               <span class="tag">Spa &amp; Wellness</span>
             </div>
-            <p>Operatory and exam room turnovers, sterilization and lab areas, treatment rooms,
-              locker rooms, and waiting areas. We clean around your hours and follow your
-              facility&rsquo;s own disinfection protocol &mdash; regulated waste stays with your
-              licensed provider.</p>
+            <p>Exam rooms, treatment rooms, and waiting areas, cleaned around your hours and your own
+              disinfection protocol. Regulated waste stays with your licensed provider.</p>
           </div>
         </article>
       </div>
+      <div class="division-cta">
+        <a class="btn" href="#contact">Ask about a cleaning</a>
+      </div>
     </div>
   </section>
-  <!-- ============================ GALLERY ============================ -->
-  <section id="gallery" class="section division div-cleaning">
+  
+  <!-- ============================ RECENT WORK (coming soon) ============================ -->
+  <section id="gallery" class="section">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">RC Tally Cleaning &middot; Gallery</p>
+      <div class="soon">
+        <span class="soon-tag">Coming soon</span>
         <h2>Recent work</h2>
-      </div>
-
-      <div class="carousel" id="carousel" tabindex="0" role="region"
-           aria-roledescription="carousel" aria-label="Photos of recent work">
-        <button class="arrow prev" id="prev" type="button" aria-label="Previous photo">&#8249;</button>
-
-        <div class="viewport">
-          <!-- GALLERY PHOTOS: replace each .slot div with <img src="..." alt="..."> -->
-          <div class="track" id="track">
-            <div class="slide"><img class="slide-img" src="img/pressure-washing.jpg" alt="Driveway being pressure washed, clean stripe against old concrete"></div>
-            <div class="slide"><img class="slide-img" src="img/gallery-facilities.jpg" alt="Dental treatment room cleaned and sanitized after hours"></div>
-            <div class="slide"><img class="slide-img" src="img/office.jpg" alt="Empty desks and conference room cleaned after hours"></div>
-            <div class="slide"><img class="slide-img" src="img/deep-cleaning.jpg" alt="Kitchen oven and cooktop after a deep clean"></div>
-            <div class="slide"><img class="slide-img" src="img/move-out.jpg" alt="Empty unit cleaned and ready for new tenants"></div>
-            <div class="slide"><img class="slide-img" src="img/post-construction.jpg" alt="New build cleaned and polished for handover"></div>
-          </div>
-        </div>
-
-        <button class="arrow next" id="next" type="button" aria-label="Next photo">&#8250;</button>
-      </div>
-
-      <div class="gallery-foot">
-        <p class="caption" id="caption">Driveway &mdash; pressure washing</p>
-        <div class="dots" id="dots" aria-label="Choose photo"></div>
-        <p class="counter" id="counter">1 / 6</p>
+        <p>We&rsquo;re putting together photos from our own jobs. Check back soon.</p>
       </div>
     </div>
   </section>
@@ -984,8 +893,7 @@ document.addEventListener("click", function (e) {
       <div>
         <p class="eyebrow">Contact us</p>
         <h2>Get a free quote</h2>
-        <p class="lede" style="margin-top:.9rem">Call or email about a tech, renovation, or cleaning job.
-          Tell us what you need and we&rsquo;ll put together a quote.</p>
+        <p class="lede" style="margin-top:.9rem">Tell us what you need and we&rsquo;ll put together a quote.</p>
         <div class="contact-meta">
           <div class="meta-row">
             <span class="contact-label">Hours</span>
@@ -994,24 +902,14 @@ document.addEventListener("click", function (e) {
         </div>
       </div>
 
-      <div class="contact-lines">
-        <div class="contact-card">
-          <span class="contact-label">Email</span>
-          <a class="btn" href="mailto:admin@rctally.com">admin@rctally.com</a>
-          <div class="mini-row">
-            <a class="btn ghost btn-sm" target="_blank" rel="noopener"
-               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=admin@rctally.com">Open in Gmail</a>
-            <button class="btn ghost btn-sm" type="button" data-copy="admin@rctally.com"
-                    data-label="Copy email">Copy email</button>
-          </div>
-        </div>
-        <div class="contact-card">
-          <span class="contact-label">Phone</span>
-          <a class="btn" href="tel:+18503000770">(850) 300-0770</a>
-          <div class="mini-row">
-            <button class="btn ghost btn-sm" type="button" data-copy="(850) 300-0770"
-                    data-label="Copy phone number">Copy phone number</button>
-          </div>
+      <div class="contact-card">
+        <a class="btn" href="tel:+18503000770">Call (850) 300-0770</a>
+        <a class="btn ghost" href="mailto:admin@rctally.com">admin@rctally.com</a>
+        <div class="mini-row">
+          <a class="btn ghost btn-sm" target="_blank" rel="noopener"
+             href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=admin@rctally.com">Open in Gmail</a>
+          <button class="btn ghost btn-sm" type="button" data-copy="admin@rctally.com"
+                  data-label="Copy email">Copy email</button>
         </div>
       </div>
     </div>
@@ -1042,7 +940,6 @@ document.addEventListener("click", function (e) {
       <ul class="foot-links">
         <li><a href="mailto:admin@rctally.com">admin@rctally.com</a></li>
         <li><a href="tel:+18503000770">(850) 300-0770</a></li>
-        <li>Monday &ndash; Friday, 8:00am &ndash; 5:00pm</li>
       </ul>
     </div>
   </div>
@@ -1051,71 +948,6 @@ document.addEventListener("click", function (e) {
 
 <script>
 (function(){
-  /* --- GALLERY CAPTIONS: edit this list to match your photos --- */
-  var captions = [
-    "Driveway — pressure washing",
-    "Dental office — after hours",
-    "Office — after hours",
-    "Kitchen — oven deep clean",
-    "Move-out — empty unit",
-    "Post-construction — final polish"
-  ];
-
-  var track   = document.getElementById("track");
-  var slides  = track.children;
-  var count   = slides.length;
-  var dotsBox = document.getElementById("dots");
-  var caption = document.getElementById("caption");
-  var counter = document.getElementById("counter");
-  var index   = 0;
-
-  for (var i = 0; i < count; i++){
-    var d = document.createElement("button");
-    d.type = "button";
-    d.className = "dot";
-    d.setAttribute("aria-label", "Go to photo " + (i + 1));
-    d.dataset.i = i;
-    dotsBox.appendChild(d);
-  }
-  var dots = dotsBox.children;
-
-  function show(n){
-    index = (n + count) % count;
-    track.style.transform = "translateX(" + (-index * 100) + "%)";
-    caption.textContent = captions[index] || "";
-    counter.textContent = (index + 1) + " / " + count;
-    for (var i = 0; i < count; i++){
-      dots[i].setAttribute("aria-current", i === index ? "true" : "false");
-      slides[i].setAttribute("aria-hidden", i === index ? "false" : "true");
-    }
-  }
-
-  document.getElementById("prev").addEventListener("click", function(){ show(index - 1); });
-  document.getElementById("next").addEventListener("click", function(){ show(index + 1); });
-  dotsBox.addEventListener("click", function(e){
-    var b = e.target.closest(".dot");
-    if (b) show(parseInt(b.dataset.i, 10));
-  });
-
-  document.getElementById("carousel").addEventListener("keydown", function(e){
-    if (e.key === "ArrowLeft"){ e.preventDefault(); show(index - 1); }
-    if (e.key === "ArrowRight"){ e.preventDefault(); show(index + 1); }
-  });
-
-  /* swipe on phones */
-  var startX = null;
-  var vp = track.parentNode;
-  vp.addEventListener("pointerdown", function(e){ startX = e.clientX; });
-  vp.addEventListener("pointerup", function(e){
-    if (startX === null) return;
-    var dx = e.clientX - startX;
-    if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
-    startX = null;
-  });
-  vp.addEventListener("pointercancel", function(){ startX = null; });
-
-  show(0);
-
   /* copy email / phone to the clipboard */
   function setLabel(btn, text){
     btn.textContent = text;
