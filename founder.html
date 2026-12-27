@@ -556,11 +556,14 @@ body{padding-inline:20px}
 /* a last card that would sit alone takes the full row: photo left, text right */
 @media (min-width:561px){
   .service.full{grid-column:1 / -1; flex-direction:row}
-  .service.full .card-img{flex:0 0 calc(50% - .6rem); width:auto; aspect-ratio:2.77; border-bottom:none; border-right:1px solid var(--line)}
+  .service.full .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); aspect-ratio:2.15; border-bottom:none; border-right:1px solid var(--line)}
   .service.full .service-body{flex:1; align-content:center; padding:1.1rem 1.6rem}
 }
-.card-icon{display:grid; place-content:center; background:var(--purple-soft); color:var(--purple)}
-.card-icon svg{width:56px; height:56px}
+@media (min-width:561px) and (max-width:980px){
+  .service.wide{flex-direction:row}
+  .service.wide .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); min-height:0; aspect-ratio:4/3; border-bottom:none; border-right:1px solid var(--line)}
+  .service.wide .service-body{padding:1.1rem 1.3rem}
+}
 </style>
 <script>
 /* light / dark switch: light by default, remembers the visitor's choice */
@@ -675,9 +678,14 @@ document.addEventListener("click", function (e) {
           from providing cleaning services into handling larger commercial, property, and project-based
           opportunities.</p>
 
+          <p class="beat">Ministry opened the next door.</p>
+
+          <p>Johnny also spent ten years in ministry, serving as a pastor. That time helped him develop his
+            knowledge of technology, and he decided to branch out into tech and renovation.</p>
+
           <p class="beat">Today, that vision has grown into RC Tally.</p>
 
-          <p>What began as RC Tally Cleaning Service has expanded into one company with three divisions:
+          <p>What started as RC Tally Cleaning Service is now one company with three divisions:
             <a href="index.html#renovation">RC Tally Renovation</a>,
             <a href="index.html#cleaning">RC Tally Cleaning</a>, and <a href="index.html#tech">RC Tally Tech</a>. Each one is built on the same
             foundation&mdash;attention to detail, integrity, and a commitment to doing the job right.</p>

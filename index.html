@@ -556,11 +556,14 @@ body{padding-inline:20px}
 /* a last card that would sit alone takes the full row: photo left, text right */
 @media (min-width:561px){
   .service.full{grid-column:1 / -1; flex-direction:row}
-  .service.full .card-img{flex:0 0 calc(50% - .6rem); width:auto; aspect-ratio:2.77; border-bottom:none; border-right:1px solid var(--line)}
+  .service.full .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); aspect-ratio:2.15; border-bottom:none; border-right:1px solid var(--line)}
   .service.full .service-body{flex:1; align-content:center; padding:1.1rem 1.6rem}
 }
-.card-icon{display:grid; place-content:center; background:var(--purple-soft); color:var(--purple)}
-.card-icon svg{width:56px; height:56px}
+@media (min-width:561px) and (max-width:980px){
+  .service.wide{flex-direction:row}
+  .service.wide .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); min-height:0; aspect-ratio:4/3; border-bottom:none; border-right:1px solid var(--line)}
+  .service.wide .service-body{padding:1.1rem 1.3rem}
+}
 </style>
 <script>
 /* light / dark switch: light by default, remembers the visitor's choice */
@@ -879,8 +882,8 @@ document.addEventListener("click", function (e) {
             </div>
           </article>
           <article class="service full">
-            <!-- CAMERA PHOTO: replace this div with <img class="card-img" src="img/tech-cameras.jpg" loading="lazy" alt="..."> -->
-            <div class="card-img card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 17 4.5l2.2 7-13.5 3.8z"/><path d="m19 9.200 2.200-.6M9.500 14.300v3.200a2 2 0 0 1-2 2H4M4 17v5"/><circle cx="15.300" cy="8.700" r="1.200"/></svg></div>
+            <img class="card-img" src="img/tech-cameras.jpg" loading="lazy"
+                 alt="Security camera mounted under a roof edge, with a monitor inside showing the camera views">
             <div class="service-body">
               <h3>Camera Systems</h3>
               <div class="tags">
