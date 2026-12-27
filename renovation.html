@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="RC Tally Renovation: Remodeling, flooring, painting, drywall, and repairs in Tallahassee, North Florida, and South Georgia. Call (850) 300-0770.">
+<meta property="og:title" content="RC Tally Renovation | Tallahassee, FL">
+<meta property="og:description" content="Remodeling, flooring, painting, drywall, and repairs. Serving North Florida and South Georgia.">
+<meta property="og:image" content="https://rctally.com/img/share-renovation.png">
+<meta property="og:url" content="https://rctally.com/renovation">
+<link rel="canonical" href="https://rctally.com/renovation">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/logo-icon.png">
+<title>RC Tally Renovation | Tallahassee, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Karla:wght@400;500;700&display=swap">
+
+<style>
+/* ============================================================
+   1. COLORS  — change these hex codes to rebrand the whole site
+   ============================================================ */
+:root{
+  color-scheme:light;                /* page stays white even in phone dark mode */
+  --paper:#FFFFFF;        /* page background          */
+  --surface:#FFFFFF;      /* cards                    */
+  --surface-2:#F8F4FA;    /* faint purple-white band  */
+  --ink:#0B0A0F;          /* black text               */
+  --muted:#55505F;        /* secondary text           */
+  --line:#E8E3EC;         /* hairlines                */
+  --line-strong:#C4A6D3;  /* dashed image outlines    */
+  --purple:#560082;       /* BUTTONS + accents (logo) */
+  --purple-deep:#3E005E;  /* button hover             */
+  --purple-soft:#F3EBF7;  /* light purple tint        */
+  --navy:#013286;         /* logo navy, small accents */
+  --blue:#0B4FB3;  --blue-deep:#083A85;  --blue-soft:#EAF1FC;   /* RC Tally Renovation */
+  --green:#0E7A47; --green-deep:#0A5A34; --green-soft:#E6F4EC;  /* RC Tally Tech */
+  --on-purple:#FFFFFF;    /* text on purple           */
+  --slot:#F6F2F9;         /* image placeholder bg     */
+  --shadow:0 1px 2px rgba(11,10,15,.05), 0 14px 30px -20px rgba(11,10,15,.35);
+  --shadow-purple:0 6px 18px -8px rgba(86,0,130,.5);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Karla","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{
+  font-family:"Bricolage Grotesque","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  text-wrap:balance; margin:0; line-height:1.08; letter-spacing:-.02em; color:var(--ink);
+}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem); font-weight:700}
+h2{font-size:clamp(1.7rem,3.8vw,2.5rem); font-weight:700}
+h3{font-size:1.15rem; font-weight:700; letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{display:block; max-width:100%}
+
+.wrap{width:100%; max-width:1120px; margin-inline:auto}
+body{padding-inline:20px}
+
+.section{padding-block:clamp(3.5rem,7vw,6rem)}
+.section+.section{border-top:1px solid var(--line)}
+:where(#home,#about,#tech,#renovation,#cleaning,#contact,#gallery){scroll-margin-top:8.5rem}
+
+.eyebrow{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--purple); display:flex; align-items:center; gap:.6rem; margin-bottom:.9rem;
+}
+.eyebrow::before{content:""; width:26px; height:3px; background:var(--navy); border-radius:2px}
+.lede{font-size:clamp(1.05rem,1.8vw,1.25rem); color:var(--muted); max-width:60ch}
+.body-text{color:var(--muted); max-width:62ch}
+
+/* ============================================================
+   3. BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-weight:700; font-size:1rem; line-height:1;
+  padding:.95rem 1.5rem; border-radius:10px; cursor:pointer;
+  text-decoration:none; border:2px solid var(--purple);
+  background:var(--purple); color:var(--on-purple);
+  box-shadow:var(--shadow-purple);
+  transition:background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.btn:hover{background:var(--purple-deep); border-color:var(--purple-deep); transform:translateY(-1px)}
+.btn.ghost{background:transparent; color:var(--purple); box-shadow:none}
+.btn.ghost:hover{background:var(--purple-soft); color:var(--purple-deep)}
+.btn-row{display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.8rem}
+:focus-visible{outline:3px solid var(--purple); outline-offset:3px; border-radius:10px}
+
+/* ============================================================
+   4. TOP BAR  (nav left, logo right)
+   ============================================================ */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:50;
+  background:rgba(255,255,255,.9); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  margin-inline:-20px; padding-inline:20px;
+}
+.bar-inner{
+  max-width:1120px; margin-inline:auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap; padding-block:.7rem;
+}
+.nav{display:flex; align-items:center; gap:.2rem; flex-wrap:wrap}
+.nav a{
+  text-decoration:none; color:var(--ink);
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-weight:500; font-size:.95rem;
+  padding:.45rem .7rem; border-radius:8px;
+  transition:background .15s ease, color .15s ease;
+}
+.nav a:hover{background:var(--purple-soft); color:var(--purple)}
+
+/* --- LOGO SLOT: swap the inner markup for <img class="logo-img" src="..."> --- */
+
+.logo-img{height:52px; width:auto}
+
+@media (max-width:620px){
+  .brand{order:1; margin-inline:auto}  /* centered on phones */
+  .logo-img{height:42px}
+  .nav{order:2; flex:1 1 100%; justify-content:center; padding-bottom:.2rem}
+  .nav a{padding:.4rem .55rem; font-size:.88rem}
+}
+
+/* ============================================================
+   5. IMAGE PLACEHOLDERS — replace each .slot with an <img>
+   ============================================================ */
+
+
+/* ============================================================
+   6. ABOUT
+   ============================================================ */
+.about-grid{
+  display:grid; grid-template-columns:1.25fr .85fr; gap:clamp(2rem,4vw,3.5rem); align-items:start;
+}
+.about-copy>*+*{margin-top:1.1rem}
+.founder{margin:0; display:grid; gap:0; position:sticky; top:8rem}
+.founder-caption{
+  background:var(--surface); border:1px solid var(--line); border-top:none;
+  border-radius:0 0 12px 12px; padding:1rem 1.1rem;
+  display:grid; gap:.15rem; box-shadow:var(--shadow);
+}
+.role{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--purple);
+}
+.founder-name{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:1.3rem; font-weight:700}
+
+@media (max-width:820px){
+  .about-grid{grid-template-columns:1fr}
+  .founder{position:static; max-width:380px}
+}
+
+/* ============================================================
+   7. SERVICES
+   ============================================================ */
+.section-head{margin-bottom:clamp(2rem,4vw,3rem); max-width:58ch}
+.service{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  overflow:hidden; display:flex; flex-direction:column;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.service:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--line-strong)}
+.service-body{padding:1.1rem 1.2rem 1.4rem; display:grid; gap:.45rem}
+.service p{color:var(--muted); font-size:.94rem}
+.service.wide{grid-column:1 / -1; flex-direction:row; align-items:stretch}
+.service.wide .service-body{flex:1; align-content:center; padding:1.7rem 1.9rem; gap:.6rem}
+.service.wide h3{font-size:1.35rem}
+.service.wide p{font-size:1rem; max-width:52ch}
+.tags{display:flex; flex-wrap:wrap; gap:.4rem}
+.tag{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--purple); background:var(--purple-soft);
+  border-radius:999px; padding:.32rem .7rem;
+}
+@media (max-width:700px){
+  .service.wide{flex-direction:column}
+  .service.wide .service-body{padding:1.1rem 1.2rem 1.4rem}
+}
+
+/* ============================================================
+   8. CONTACT
+   ============================================================ */
+#contact{background:var(--surface-2); margin-inline:-20px; padding-inline:20px}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,4vw,3.5rem); align-items:start}
+.contact-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  padding:1.25rem; display:grid; gap:.7rem; justify-items:start;
+}
+.contact-label{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.contact-card .btn{width:100%; font-size:clamp(.95rem,2.2vw,1.15rem); word-break:break-word}
+.contact-meta{display:grid; gap:.9rem; margin-top:1.8rem}
+.meta-row{display:grid; gap:.1rem; padding-bottom:.9rem; border-bottom:1px solid var(--line)}
+.meta-row:last-child{border-bottom:none; padding-bottom:0}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   9. GALLERY CAROUSEL
+   ============================================================ */
+
+.viewport{overflow:hidden; border-radius:14px; background:var(--slot)}
+@media (prefers-reduced-motion: reduce){
+  .track,.service,.btn,.arrow{transition:none}
+}
+
+/* ============================================================
+   10. FOOTER
+   ============================================================ */
+.foot{
+  border-top:1px solid var(--line); padding-block:2.5rem 3rem;
+  display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:space-between; align-items:flex-start;
+  color:var(--muted); font-size:.92rem;
+}
+.foot strong{
+  display:block; font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:1.15rem; color:var(--ink); margin-bottom:.25rem;
+}
+.foot a{color:var(--purple); font-weight:500}
+
+/* ============================================================
+   11. REAL PHOTOS  (swap a src to change a picture)
+   ============================================================ */
+.card-img{
+  width:100%; aspect-ratio:4/3; object-fit:cover;
+  border-bottom:1px solid var(--line);
+}
+.service.wide .card-img{
+  flex:0 0 40%; width:auto; aspect-ratio:auto; min-height:240px;
+  align-self:stretch; border-bottom:none; border-right:1px solid var(--line);
+}
+@media (max-width:700px){
+  .service.wide .card-img{
+    flex:auto; width:100%; aspect-ratio:4/3; min-height:0;
+    border-right:none; border-bottom:1px solid var(--line);
+  }
+}
+
+/* ---- service-area callout in About ---- */
+.area{
+  margin-top:1.9rem; padding:1.15rem 1.3rem; max-width:62ch;
+  background:var(--purple-soft); border:1px solid var(--line-strong);
+  border-radius:12px; display:grid; gap:.35rem;
+}
+.area-title{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-weight:700; font-size:1.1rem; letter-spacing:-.01em;
+}
+
+/* ---- logo ---- */
+.foot-logo{height:92px; width:auto; margin-bottom:.7rem}
+
+/* ---- founder photo ---- */
+.founder-img{
+  width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center top;
+  border:1px solid var(--line); border-bottom:none; border-radius:12px 12px 0 0;
+}
+
+/* ---- copy buttons under email / phone ---- */
+.contact-card .btn.btn-sm{font-size:.9rem; padding:.7rem 1rem}
+.mini-row{display:flex; flex-wrap:wrap; gap:.5rem; width:100%}
+.contact-card .mini-row .btn{flex:1 1 140px; width:auto}
+
+/* ---- tagline under the logo ---- */
+.brand{display:inline-flex; flex-direction:column; align-items:center; gap:.3rem}
+.tagline{
+  align-self:stretch; display:flex; align-items:center; gap:.55rem; margin:0;
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:.8rem; font-weight:700; letter-spacing:.05em; line-height:1;
+  color:var(--purple); white-space:nowrap;
+}
+.tagline::before,.tagline::after{
+  content:""; flex:1 1 auto; min-width:16px; height:1.5px;
+  background:currentColor; opacity:.55; border-radius:1px;
+}
+@media (max-width:620px){
+  :where(#home,#about,#tech,#renovation,#cleaning,#contact,#gallery){scroll-margin-top:10.5rem}
+  .tagline::before,.tagline::after{min-width:30px}
+}
+
+/* ---- About: story, mission / vision, sign-off ---- */
+.h1-sub{
+  display:block; margin-top:.7rem; color:var(--purple);
+  font-size:clamp(1.15rem,2.4vw,1.55rem); font-weight:600; line-height:1.25; letter-spacing:-.01em;
+}
+.beat{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  font-size:1.18rem; font-weight:700; letter-spacing:-.01em; color:var(--ink); max-width:62ch;
+}
+.mv{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:clamp(2.5rem,5vw,4rem)}
+.mv-card{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:1.5rem 1.6rem}
+.mv-card .eyebrow{margin-bottom:.7rem}
+.mv-text{font-size:1.08rem; line-height:1.6}
+@media (max-width:720px){ .mv{grid-template-columns:1fr} }
+
+/* ---- founder card: photo + name + bio as one piece ---- */
+.founder{position:static; border-radius:12px; box-shadow:var(--shadow)}
+.founder .founder-caption{border-radius:0 0 12px 12px; box-shadow:none}
+@media (max-width:820px){ .founder{max-width:480px} }
+
+/* ---- founder page ---- */
+.back-link{
+  display:inline-flex; align-items:center; gap:.4rem; margin-bottom:1.6rem;
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-weight:600;
+  color:var(--purple); text-decoration:none;
+}
+.back-link:hover{text-decoration:underline; text-underline-offset:4px}
+.fp-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(2rem,4vw,3.5rem); align-items:start}
+.founder.fp-photo{position:sticky; top:9rem; margin:0}
+.fp-copy>*+*{margin-top:1.1rem}
+.fp-copy p:not(.eyebrow):not(.beat){color:var(--muted); max-width:62ch}
+@media (max-width:820px){
+  .fp-grid{grid-template-columns:1fr}
+  .founder.fp-photo{position:static; max-width:380px}
+}
+
+/* ---- home / welcome ---- */
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,4vw,3.5rem); align-items:center}
+.hero-copy>*+*{margin-top:1.1rem}
+.hero h1{font-size:clamp(2rem,4.2vw,2.9rem)}
+.hero-copy .btn-row{margin-top:1.8rem}
+@media (max-width:820px){ .hero-grid{grid-template-columns:1fr} }
+
+/* main page founder card without the photo */
+
+/* ============================================================
+   POLISH: less repetition, more variety between sections
+   ============================================================ */
+/* founder bar in About */
+.founder-mini{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.9rem 1.5rem;
+  margin-top:1.8rem; padding:1rem 1.2rem; max-width:560px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+}
+.founder-mini > div{display:grid; gap:.1rem}
+.founder-mini .btn{font-size:.9rem; padding:.7rem 1.05rem}
+
+/* service area card */
+.about-grid > .area{margin-top:0; max-width:none; padding:1.4rem 1.5rem 1.5rem; gap:.75rem}
+.area-title{font-size:1.25rem}
+.area-sub{color:var(--muted); font-size:.93rem; margin-top:-.35rem}
+.area-group{display:grid; gap:.45rem}
+.area-state{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:.7rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--navy);
+}
+.towns{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem}
+.towns li{
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:999px;
+  padding:.32rem .75rem; font-size:.88rem; font-weight:500;
+}
+.towns li.home-base{background:var(--purple); border-color:var(--purple); color:var(--on-purple)}
+.area-note{color:var(--muted); font-size:.9rem}
+.area-note a{color:var(--purple); font-weight:600}
+
+/* mission + vision as one panel */
+.mv{gap:0; background:var(--surface-2); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.mv-card{background:none; border:none; border-radius:0; padding:clamp(1.4rem,3vw,2rem)}
+.mv-card + .mv-card{border-left:1px solid var(--line)}
+.mv-title{font-size:1.1rem; color:var(--purple); margin-bottom:.55rem}
+@media (max-width:720px){ .mv-card + .mv-card{border-left:none; border-top:1px solid var(--line)} }
+
+/* services header: title and intro side by side */
+.section-head.split{
+  max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:.8rem 3rem; align-items:end;
+}
+@media (max-width:760px){ .section-head.split{grid-template-columns:1fr} }
+
+/* ============================================================
+   RC TALLY DIVISIONS — each section re-tints the shared purple tokens
+   ============================================================ */
+.div-cleaning{--accent:var(--purple)}
+.div-reno{--purple:var(--blue); --purple-deep:var(--blue-deep); --purple-soft:var(--blue-soft);
+  --line-strong:#AFC6EA; --shadow-purple:0 6px 18px -8px rgba(11,79,179,.5)}
+.div-tech{--purple:var(--green); --purple-deep:var(--green-deep); --purple-soft:var(--green-soft);
+  --line-strong:#A9D6BE; --shadow-purple:0 6px 18px -8px rgba(14,122,71,.5)}
+
+.section.division{border-top:4px solid var(--purple)}
+.division .eyebrow::before{background:var(--purple)}
+.section-tagline{justify-content:flex-start; margin-top:.7rem; max-width:260px}
+.division-cta{margin-top:1.8rem}
+
+/* photo cards: same size in all three divisions */
+.svc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem}
+@media (max-width:980px){ .svc-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .svc-grid{grid-template-columns:1fr} }
+/* the dental/medical/spa card fills two spots, with its photo as tall as its neighbors' */
+.service.wide .card-img{object-position:40% center}
+@media (min-width:981px){
+  .service.wide{grid-column:span 2; flex-direction:column}
+  .service.wide .card-img{flex:none; width:100%; min-height:0; aspect-ratio:2.77; border-right:none; border-bottom:1px solid var(--line)}
+  .service.wide .service-body{flex:none; padding:1.1rem 1.2rem 1.4rem; gap:.45rem}
+  .service.wide h3{font-size:1.15rem}
+  .service.wide p{font-size:.94rem; max-width:none}
+}
+
+/* division tiles on the home section */
+.div-tiles{display:grid; gap:.85rem}
+.div-tile{display:grid; gap:.2rem; padding:1.15rem 1.3rem; border-radius:14px; text-decoration:none;
+  background:var(--purple-soft); border:1px solid var(--line-strong); color:var(--ink);
+  border-left:6px solid var(--purple); transition:transform .15s ease, box-shadow .15s ease}
+.div-tile strong{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:1.2rem; color:var(--purple)}
+.div-tile span{color:var(--muted); font-size:.93rem}
+.div-tile:hover{transform:translateX(4px); box-shadow:var(--shadow)}
+.div-tile.div-cleaning{--line-strong:#C4A6D3}
+@media (prefers-reduced-motion: reduce){ .div-tile{transition:none} }
+.fp-copy p a{color:var(--purple); font-weight:600}
+
+/* ============================================================
+   DARK MODE — switched with the button in the top bar
+   ============================================================ */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0B0A0F; --surface:#15131B; --surface-2:#1A1722;
+  --ink:#F3F0F8; --muted:#B4ADC1; --line:#2A2533; --line-strong:#4D3F5E;
+  --purple:#B47BE6; --purple-deep:#C99BF0; --purple-soft:#2A1A38; --on-purple:#0B0A0F;
+  --navy:#8FAEF5;
+  --blue:#6AA6F5;  --blue-deep:#8DBBF8;  --blue-soft:#14243B;
+  --green:#4CC38A; --green-deep:#6FD3A2; --green-soft:#10281C;
+  --slot:#1A1722;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 14px 30px -18px rgba(0,0,0,.85);
+  --shadow-purple:0 6px 18px -8px rgba(0,0,0,.6);
+}
+:root[data-theme="dark"] .topbar{background:rgba(11,10,15,.88)}
+:root[data-theme="dark"] .div-reno{--line-strong:#2E4A73; --shadow-purple:0 6px 18px -8px rgba(0,0,0,.6)}
+:root[data-theme="dark"] .div-tech{--line-strong:#2C5642; --shadow-purple:0 6px 18px -8px rgba(0,0,0,.6)}
+:root[data-theme="dark"] .div-tile.div-cleaning{--line-strong:#4D3F5E}
+
+/* logo with white lettering in dark mode */
+.logo-dark{display:none}
+:root[data-theme="dark"] .logo-light{display:none}
+:root[data-theme="dark"] .logo-dark{display:block}
+
+/* the switch */
+.nav{margin-left:auto}
+.theme-toggle{
+  width:40px; height:40px; flex:none; border-radius:50%; cursor:pointer;
+  display:grid; place-content:center; padding:0;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line-strong);
+  transition:background .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover{background:var(--purple-soft); border-color:var(--purple)}
+.theme-toggle svg{width:19px; height:19px}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media (max-width:620px){
+  .bar-inner{position:relative}
+  .theme-toggle{position:absolute; top:.6rem; right:0; width:36px; height:36px}
+}
+
+/* ============================================================
+   CLEANUP PASS — calmer layout, phone menu, fuller footer
+   ============================================================ */
+:root{--band:#F7F7F9}
+:root[data-theme="dark"]{--band:#111016}
+
+/* no lines between sections: alternate white and light-gray bands instead */
+.section+.section{border-top:none}
+.section.division{border-top:none}
+#about, #cleaning{background:var(--band); margin-inline:-20px; padding-inline:20px}
+#about .mv{background:var(--surface)}
+
+/* welcome headline gets more room */
+@media (min-width:821px){ .hero-grid{grid-template-columns:1.3fr .9fr} }
+
+/* contact: Gmail / Copy as quiet links instead of outlined buttons */
+.contact-card .mini-row{gap:1.2rem}
+.contact-card .mini-row .btn{
+  flex:none; width:auto; background:none; border:none; box-shadow:none; padding:.2rem 0;
+  font-size:.88rem; font-weight:600; color:var(--purple);
+  text-decoration:underline; text-underline-offset:3px;
+}
+.contact-card .mini-row .btn:hover{background:none; color:var(--purple-deep); transform:none}
+
+/* footer */
+.foot{display:block; border-top:1px solid var(--line); padding-block:3rem 2rem; color:var(--muted); font-size:.92rem}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2rem 2.5rem}
+.foot-brand{display:grid; gap:.5rem; align-content:start}
+.foot-brand .foot-logo{margin-bottom:.2rem}
+.foot-motto{color:var(--purple); font-weight:600}
+.foot-head{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:.72rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin-bottom:.75rem;
+}
+.foot-links{list-style:none; margin:0; padding:0; display:grid; gap:.5rem}
+.foot-links a{color:var(--ink); text-decoration:none; font-weight:500}
+.foot-links a:hover{color:var(--purple); text-decoration:underline; text-underline-offset:3px}
+.foot-bottom{margin-top:2.4rem; padding-top:1.2rem; border-top:1px solid var(--line); font-size:.85rem}
+@media (max-width:760px){ .foot-grid{grid-template-columns:1fr 1fr} .foot-brand{grid-column:1 / -1} }
+@media (max-width:440px){ .foot-grid{grid-template-columns:1fr} }
+
+/* phone menu: logo centered, light/dark on the left, menu button on the right */
+.menu-toggle{
+  display:none; width:36px; height:36px; border-radius:50%; padding:0; cursor:pointer;
+  place-content:center; background:var(--surface); color:var(--ink); border:1px solid var(--line-strong);
+}
+.menu-toggle svg{width:19px; height:19px}
+.menu-toggle .icon-close{display:none}
+.menu-toggle[aria-expanded="true"] .icon-open{display:none}
+.menu-toggle[aria-expanded="true"] .icon-close{display:block}
+@media (max-width:620px){
+  .bar-inner{position:relative; justify-content:center}
+  .brand{order:1; margin-inline:auto}
+  .theme-toggle{position:absolute; top:.6rem; left:0; right:auto}
+  .menu-toggle{display:grid; position:absolute; top:.6rem; right:0}
+  .nav{order:2; display:none; flex:1 1 100%; flex-direction:column; align-items:stretch; gap:.1rem;
+       margin-left:0; padding:.5rem 0 .4rem; border-top:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:.75rem .6rem; font-size:1rem; text-align:center}
+}
+
+/* shorter page on phones */
+@media (max-width:560px){
+  .service .card-img, .service.wide .card-img{aspect-ratio:16/9}
+}
+
+/* ---- trimmed spacing, compact phone cards, coming-soon panel ---- */
+.section{padding-block:clamp(2.75rem,5vw,4.25rem)}
+.section-head{margin-bottom:clamp(1.4rem,3vw,2rem)}
+.contact-grid{align-items:center}
+.soon{
+  display:grid; gap:.6rem; justify-items:center; text-align:center;
+  padding:clamp(2rem,5vw,3rem) 1.25rem; border:1.5px dashed var(--line-strong); border-radius:16px;
+}
+.soon p{color:var(--muted)}
+.soon-tag{
+  font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif; font-size:.8rem; font-weight:700;
+  color:var(--purple); background:var(--purple-soft); border-radius:999px; padding:.35rem .9rem;
+}
+@media (max-width:560px){
+  .svc-grid{gap:.8rem}
+  .service, .service.wide{flex-direction:row}
+  .service .card-img, .service.wide .card-img{
+    flex:0 0 36%; width:36%; min-height:0; aspect-ratio:auto;
+    border-bottom:none; border-right:1px solid var(--line);
+  }
+  .service .service-body, .service.wide .service-body{flex:1; padding:.95rem 1rem; gap:.3rem; align-content:center}
+  .service h3, .service.wide h3{font-size:1.05rem}
+  .service p, .service.wide p{font-size:.9rem; line-height:1.45}
+}
+
+/* a last card that would sit alone takes the full row: photo left, text right */
+@media (min-width:561px){
+  .service.full{grid-column:1 / -1; flex-direction:row}
+  .service.full .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); aspect-ratio:2.15; border-bottom:none; border-right:1px solid var(--line)}
+  .service.full .service-body{flex:1; align-content:center; padding:1.1rem 1.6rem}
+}
+@media (min-width:561px) and (max-width:980px){
+  .service.wide{flex-direction:row}
+  .service.wide .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); min-height:0; aspect-ratio:4/3; border-bottom:none; border-right:1px solid var(--line)}
+  .service.wide .service-body{padding:1.1rem 1.3rem}
+}
+/* ---- separate division pages + photo tiles that lead to them ---- */
+.div-tile{grid-template-columns:104px 1fr auto; align-items:center; gap:1rem; padding:.7rem 1.1rem .7rem .7rem}
+.div-tile img{width:104px; height:84px; object-fit:cover; border-radius:9px}
+.div-tile .tile-text{display:grid; gap:.2rem; color:inherit}
+.div-tile .tile-arrow{color:var(--purple); font-size:1.3rem; font-weight:700}
+.nav a[aria-current="page"]{background:var(--purple-soft); color:var(--purple)}
+.dp-head{display:grid; gap:1.1rem; margin-bottom:clamp(1.8rem,4vw,2.6rem)}
+.dp-head .eyebrow{margin-bottom:0}
+.dp-head .btn-row{margin-top:.5rem}
+.dp-head .section-tagline{margin-top:0; width:260px}
+.dp-area{margin-top:clamp(1.8rem,4vw,2.6rem); max-width:none}
+.dp-area p:last-child{color:var(--muted)}
+@media (max-width:400px){ .div-tile{grid-template-columns:84px 1fr auto; gap:.8rem} .div-tile img{width:84px} }
+</style>
+<script>
+/* light / dark switch: light by default, remembers the visitor's choice */
+(function () {
+  var root = document.documentElement, theme = "light";
+  try { theme = localStorage.getItem("rctally-theme") || "light"; } catch (e) {}
+  root.setAttribute("data-theme", theme);
+  function sync() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    document.querySelectorAll(".theme-toggle").forEach(function (b) {
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      b.setAttribute("aria-pressed", dark ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".theme-toggle");
+    if (!b) return;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("rctally-theme", next); } catch (err) {}
+    sync();
+  });
+  document.addEventListener("DOMContentLoaded", sync);
+})();
+</script>
+<script>
+/* phone menu: open / close, and close after picking a link */
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest && e.target.closest(".menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (!nav) return;
+  if (btn) {
+    var open = !nav.classList.contains("open");
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  } else if (e.target.closest && e.target.closest("#site-nav a")) {
+    nav.classList.remove("open");
+    var m = document.querySelector(".menu-toggle");
+    if (m) { m.setAttribute("aria-expanded", "false"); m.setAttribute("aria-label", "Open menu"); }
+  }
+});
+</script>
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <div class="bar-inner">
+    <div class="brand">
+      <a href="./"><img class="logo-img logo-light" src="img/logo.png" alt="RC Tally - home"><img
+           class="logo-img logo-dark" src="img/logo-dark.png" alt="RC Tally - home"></a>
+    </div>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="./#home">Home</a>
+      <a href="./#about">About Us</a>
+      <a href="renovation" aria-current="page">Renovation</a>
+      <a href="cleaning">Cleaning</a>
+      <a href="tech">Tech</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Light / dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="division div-reno">
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="dp-head">
+        <p class="eyebrow">RC Tally Renovation</p>
+        <h1>Remodels and repairs, done right.</h1>
+        <p class="lede">From a single room to larger property projects.</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">Ask about a renovation</a>
+          <a class="btn ghost" href="tel:+18503000770">Call (850) 300-0770</a>
+        </div>
+      </div>
+      <div class="svc-grid">
+          <article class="service">
+            <img class="card-img" src="img/reno-kitchen.jpg" loading="lazy"
+                 alt="Remodeled white kitchen with stone counters and tile backsplash">
+            <div class="service-body">
+              <h3>Kitchen &amp; Bath Remodeling</h3>
+              <p>New cabinets, counters, fixtures, and finishes.</p>
+            </div>
+          </article>
+          <article class="service">
+            <img class="card-img" src="img/reno-flooring.jpg" loading="lazy"
+                 alt="New wood-look plank flooring in a sunny room">
+            <div class="service-body">
+              <h3>Flooring</h3>
+              <p>Tile, vinyl plank, and more, installed or repaired.</p>
+            </div>
+          </article>
+          <article class="service">
+            <img class="card-img" src="img/reno-painting.jpg" loading="lazy"
+                 alt="Room being painted, with a fresh blue wall, ladder, and paint tray">
+            <div class="service-body">
+              <h3>Painting &amp; Drywall</h3>
+              <p>Interior painting, patching, and finish work.</p>
+            </div>
+          </article>
+          <article class="service">
+            <img class="card-img" src="img/reno-repairs.jpg" loading="lazy"
+                 alt="Cordless drill, level, and hand tools on a wooden workbench">
+            <div class="service-body">
+              <h3>Repairs &amp; Property Upkeep</h3>
+              <p>Maintenance for homes, rentals, and businesses.</p>
+            </div>
+          </article>
+      </div>
+
+      <div class="area dp-area">
+        <p class="area-title">Based in Tallahassee &mdash; and we travel.</p>
+        <p>Serving North Florida and South Georgia. Not sure if you&rsquo;re in range? Give us a call and ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section id="contact" class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Contact us</p>
+        <h2>Get a free quote</h2>
+        <p class="lede" style="margin-top:.9rem">Tell us what you need and we&rsquo;ll put together a quote.</p>
+        <div class="contact-meta">
+          <div class="meta-row">
+            <span class="contact-label">Hours</span>
+            <span>Monday &ndash; Friday, 8:00am &ndash; 5:00pm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <a class="btn" href="tel:+18503000770">Call (850) 300-0770</a>
+        <a class="btn ghost" href="mailto:admin@rctally.com?subject=RC%20Tally%20Renovation%20quote">admin@rctally.com</a>
+        <div class="mini-row">
+          <a class="btn ghost btn-sm" target="_blank" rel="noopener"
+             href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=admin@rctally.com&amp;su=RC%20Tally%20Renovation%20quote">Open in Gmail</a>
+          <button class="btn ghost btn-sm" type="button" data-copy="admin@rctally.com"
+                  data-label="Copy email">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img class="foot-logo logo-light" src="img/logo-stacked.png" alt="RC Tally">
+      <img class="foot-logo logo-dark" src="img/logo-stacked-dark.png" alt="RC Tally">
+      <p class="foot-motto">Built with vision. Driven by excellence. Growing through trust.</p>
+      <p>Based in Tallahassee. Serving North Florida &amp; South Georgia.</p>
+    </div>
+    <div>
+      <p class="foot-head">Divisions</p>
+      <ul class="foot-links">
+        <li><a href="renovation">RC Tally Renovation</a></li>
+        <li><a href="cleaning">RC Tally Cleaning</a></li>
+        <li><a href="tech">RC Tally Tech</a></li>
+        <li><a href="founder">About the Founder</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-head">Contact</p>
+      <ul class="foot-links">
+        <li><a href="mailto:admin@rctally.com">admin@rctally.com</a></li>
+        <li><a href="tel:+18503000770">(850) 300-0770</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span id="copyright">&copy; RC Tally Cleaning Service, LLC</span></div>
+</footer>
+
+<script>
+(function(){
+  /* copy email / phone to the clipboard */
+  function setLabel(btn, text){
+    btn.textContent = text;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){ btn.textContent = btn.dataset.label; }, 2200);
+  }
+  function oldSchoolCopy(text){
+    var t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", "");
+    t.style.position = "absolute"; t.style.left = "-9999px";
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.dataset.copy;
+      function fallback(){
+        setLabel(btn, oldSchoolCopy(text) ? "Copied!" : "Couldn\u2019t copy \u2014 it\u2019s " + text);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ setLabel(btn, "Copied!"); }, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  });
+
+  document.getElementById("copyright").textContent =
+    "© " + new Date().getFullYear() + " RC Tally Cleaning Service, LLC";
+})();
+</script>
+</body>
+</html>

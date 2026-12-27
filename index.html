@@ -11,6 +11,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/logo-icon.png">
 <title>RC Tally</title>
+<script>
+/* old links like rctally.com/#cleaning go to the new separate pages */
+(function(){ function go(){ var k = location.hash.slice(1);
+  if (k === "renovation" || k === "cleaning" || k === "tech") location.replace(k); }
+  go(); addEventListener("hashchange", go); })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Karla:wght@400;500;700&display=swap">
@@ -531,7 +537,6 @@ body{padding-inline:20px}
 .section{padding-block:clamp(2.75rem,5vw,4.25rem)}
 .section-head{margin-bottom:clamp(1.4rem,3vw,2rem)}
 .contact-grid{align-items:center}
-#gallery{padding-top:0}
 .soon{
   display:grid; gap:.6rem; justify-items:center; text-align:center;
   padding:clamp(2rem,5vw,3rem) 1.25rem; border:1.5px dashed var(--line-strong); border-radius:16px;
@@ -564,6 +569,19 @@ body{padding-inline:20px}
   .service.wide .card-img{flex:0 0 calc(50% - .6rem); min-width:0; width:calc(50% - .6rem); min-height:0; aspect-ratio:4/3; border-bottom:none; border-right:1px solid var(--line)}
   .service.wide .service-body{padding:1.1rem 1.3rem}
 }
+/* ---- separate division pages + photo tiles that lead to them ---- */
+.div-tile{grid-template-columns:104px 1fr auto; align-items:center; gap:1rem; padding:.7rem 1.1rem .7rem .7rem}
+.div-tile img{width:104px; height:84px; object-fit:cover; border-radius:9px}
+.div-tile .tile-text{display:grid; gap:.2rem; color:inherit}
+.div-tile .tile-arrow{color:var(--purple); font-size:1.3rem; font-weight:700}
+.nav a[aria-current="page"]{background:var(--purple-soft); color:var(--purple)}
+.dp-head{display:grid; gap:1.1rem; margin-bottom:clamp(1.8rem,4vw,2.6rem)}
+.dp-head .eyebrow{margin-bottom:0}
+.dp-head .btn-row{margin-top:.5rem}
+.dp-head .section-tagline{margin-top:0; width:260px}
+.dp-area{margin-top:clamp(1.8rem,4vw,2.6rem); max-width:none}
+.dp-area p:last-child{color:var(--muted)}
+@media (max-width:400px){ .div-tile{grid-template-columns:84px 1fr auto; gap:.8rem} .div-tile img{width:84px} }
 </style>
 <script>
 /* light / dark switch: light by default, remembers the visitor's choice */
@@ -621,9 +639,9 @@ document.addEventListener("click", function (e) {
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#home">Home</a>
       <a href="#about">About Us</a>
-      <a href="#renovation">Renovation</a>
-      <a href="#cleaning">Cleaning</a>
-      <a href="#tech">Tech</a>
+      <a href="renovation">Renovation</a>
+      <a href="cleaning">Cleaning</a>
+      <a href="tech">Tech</a>
       <a href="#contact">Contact Us</a>
     </nav>
 
@@ -652,12 +670,18 @@ document.addEventListener("click", function (e) {
         </div>
       </div>
       <nav class="div-tiles" aria-label="Our divisions">
-        <a class="div-tile div-reno" href="#renovation"><strong>RC Tally Renovation</strong>
-          <span>Remodeling, flooring, painting &amp; repairs</span></a>
-        <a class="div-tile div-cleaning" href="#cleaning"><strong>RC Tally Cleaning</strong>
-          <span>Homes, offices, medical &amp; spa facilities</span></a>
-        <a class="div-tile div-tech" href="#tech"><strong>RC Tally Tech</strong>
-          <span>Computers, networks, cameras &amp; church sound</span></a>
+        <a class="div-tile div-reno" href="renovation"><img src="img/reno-kitchen.jpg" alt="">
+          <span class="tile-text"><strong>RC Tally Renovation</strong>
+          <span>Remodeling, flooring, painting &amp; repairs</span></span>
+          <span class="tile-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="div-tile div-cleaning" href="cleaning"><img src="img/home-cleaning.jpg" alt="">
+          <span class="tile-text"><strong>RC Tally Cleaning</strong>
+          <span>Homes, offices, medical &amp; spa facilities</span></span>
+          <span class="tile-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="div-tile div-tech" href="tech"><img src="img/tech-computer.jpg" alt="">
+          <span class="tile-text"><strong>RC Tally Tech</strong>
+          <span>Computers, networks, cameras &amp; church sound</span></span>
+          <span class="tile-arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
     </div>
   </section>
@@ -679,7 +703,7 @@ document.addEventListener("click", function (e) {
             <span class="role">Founder</span>
             <span class="founder-name">Johnny A. Rodríguez</span>
           </div>
-          <a class="btn ghost" href="founder.html">About the Founder &rarr;</a>
+          <a class="btn ghost" href="founder">About the Founder &rarr;</a>
         </aside>
       </div>
 
@@ -707,198 +731,6 @@ document.addEventListener("click", function (e) {
 
   </section>
 
-  <!-- ============================ RC TALLY RENOVATION ============================ -->
-  <section id="renovation" class="section division div-reno">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">RC Tally Renovation</p>
-          <h2>Remodels and repairs, done right.</h2>
-        </div>
-        <p class="lede">From a single room to larger property projects.</p>
-      </div>
-      <div class="svc-grid">
-          <article class="service">
-            <img class="card-img" src="img/reno-kitchen.jpg" loading="lazy"
-                 alt="Remodeled white kitchen with stone counters and tile backsplash">
-            <div class="service-body">
-              <h3>Kitchen &amp; Bath Remodeling</h3>
-              <p>New cabinets, counters, fixtures, and finishes.</p>
-            </div>
-          </article>
-          <article class="service">
-            <img class="card-img" src="img/reno-flooring.jpg" loading="lazy"
-                 alt="New wood-look plank flooring in a sunny room">
-            <div class="service-body">
-              <h3>Flooring</h3>
-              <p>Tile, vinyl plank, and more, installed or repaired.</p>
-            </div>
-          </article>
-          <article class="service">
-            <img class="card-img" src="img/reno-painting.jpg" loading="lazy"
-                 alt="Room being painted, with a fresh blue wall, ladder, and paint tray">
-            <div class="service-body">
-              <h3>Painting &amp; Drywall</h3>
-              <p>Interior painting, patching, and finish work.</p>
-            </div>
-          </article>
-          <article class="service">
-            <img class="card-img" src="img/reno-repairs.jpg" loading="lazy"
-                 alt="Cordless drill, level, and hand tools on a wooden workbench">
-            <div class="service-body">
-              <h3>Repairs &amp; Property Upkeep</h3>
-              <p>Maintenance for homes, rentals, and businesses.</p>
-            </div>
-          </article>
-      </div>
-      <div class="division-cta">
-        <a class="btn" href="#contact">Ask about a renovation</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ SERVICES ============================ -->
-  <section id="cleaning" class="section division div-cleaning">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">RC Tally Cleaning</p>
-          <h2>What we clean</h2>
-          <p class="tagline section-tagline">You Rest! We Clean!</p>
-        </div>
-        <p class="lede">Homes, offices, and clinical spaces.</p>
-      </div>
-
-      <div class="svc-grid">
-        <article class="service">
-          <img class="card-img" src="img/home-cleaning.jpg" loading="lazy" alt="Bright, tidy living room with a vacuum ready on the rug and cleaning supplies on the coffee table">
-          <div class="service-body">
-            <h3>Recurring Home Cleaning</h3>
-            <p>Weekly, biweekly, or monthly, on a set schedule.</p>
-          </div>
-        </article>
-
-        <article class="service">
-          <img class="card-img" src="img/deep-cleaning.jpg" loading="lazy" alt="Spotless kitchen with a freshly cleaned oven open after a deep clean">
-          <div class="service-body">
-            <h3>Deep Cleaning</h3>
-            <p>Baseboards, vents, grout, and inside the oven and fridge.</p>
-          </div>
-        </article>
-
-        <article class="service">
-          <img class="card-img" src="img/move-out.jpg" loading="lazy" alt="Empty apartment with polished hardwood floors and wiped-down closet shelves">
-          <div class="service-body">
-            <h3>Move-In / Move-Out</h3>
-            <p>Empty homes cleaned for tenants, landlords, and realtors.</p>
-          </div>
-        </article>
-
-        <article class="service">
-          <img class="card-img" src="img/office.jpg" loading="lazy" alt="Modern office cleaned after hours with a janitorial cart in the aisle">
-          <div class="service-body">
-            <h3>Office &amp; Commercial</h3>
-            <p>After-hours cleaning for offices, salons, and retail.</p>
-          </div>
-        </article>
-
-        <article class="service">
-          <img class="card-img" src="img/post-construction.jpg" loading="lazy" alt="Newly built interior cleaned and dust-free after construction">
-          <div class="service-body">
-            <h3>Post-Construction</h3>
-            <p>Dust, stickers, and adhesive cleared so it&rsquo;s ready to use.</p>
-          </div>
-        </article>
-
-        <article class="service">
-          <img class="card-img" src="img/windows.jpg" loading="lazy" alt="Squeegee leaving a streak-free stripe across a residential window">
-          <div class="service-body">
-            <h3>Windows &amp; Pressure Washing</h3>
-            <p>Windows, driveways, walkways, and siding.</p>
-          </div>
-        </article>
-
-        <article class="service wide">
-          <img class="card-img" src="img/gallery-facilities.jpg" loading="lazy" alt="Spotless dental operatory with a sanitized chair and instrument tray">
-          <div class="service-body">
-            <h3>Dental, Medical &amp; Spa Facilities</h3>
-            <div class="tags">
-              <span class="tag">Dental</span>
-              <span class="tag">Medical</span>
-              <span class="tag">Spa &amp; Wellness</span>
-            </div>
-            <p>Exam rooms, treatment rooms, and waiting areas, cleaned around your hours and your own
-              disinfection protocol. Regulated waste stays with your licensed provider.</p>
-          </div>
-        </article>
-      </div>
-      <div class="division-cta">
-        <a class="btn" href="#contact">Ask about a cleaning</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ RC TALLY TECH ============================ -->
-  <section id="tech" class="section division div-tech">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">RC Tally Tech</p>
-          <h2>Technology that just works.</h2>
-        </div>
-        <p class="lede">Setup and support for your home, business, or church.</p>
-      </div>
-      <div class="svc-grid">
-          <article class="service">
-            <img class="card-img" src="img/tech-computer.jpg" loading="lazy"
-                 alt="Tidy desk with a new monitor, laptop, keyboard, and mouse set up">
-            <div class="service-body">
-              <h3>Computer Setup</h3>
-              <p>New computers set up, updated, and ready to use.</p>
-            </div>
-          </article>
-          <article class="service">
-            <img class="card-img" src="img/tech-network.jpg" loading="lazy"
-                 alt="Wi-Fi router and network switch on a wall shelf with neatly bundled cables">
-            <div class="service-body">
-              <h3>Wi&#8209;Fi &amp; Networking</h3>
-              <p>Reliable internet across your home or office.</p>
-            </div>
-          </article>
-          <article class="service">
-            <img class="card-img" src="img/tech-church.jpg" loading="lazy"
-                 alt="Sound mixing board facing the stage of a church auditorium">
-            <div class="service-body">
-              <h3>Church Sound &amp; Tech</h3>
-              <p>Sound systems, microphones, mixers, and screens.</p>
-            </div>
-          </article>
-          <article class="service">
-            <img class="card-img" src="img/tech-office.jpg" loading="lazy"
-                 alt="Bright office with workstations, monitors, and desk phones">
-            <div class="service-body">
-              <h3>Business Tech Support</h3>
-              <p>Help with equipment, accounts, and everyday tech problems.</p>
-            </div>
-          </article>
-          <article class="service full">
-            <img class="card-img" src="img/tech-cameras.jpg" loading="lazy"
-                 alt="Security camera mounted under a roof edge, with a monitor inside showing the camera views">
-            <div class="service-body">
-              <h3>Camera Systems</h3>
-              <div class="tags">
-                <span class="tag">Home</span>
-                <span class="tag">Business</span>
-              </div>
-              <p>Security cameras installed, connected, and ready to use.</p>
-            </div>
-          </article>
-      </div>
-      <div class="division-cta">
-        <a class="btn" href="#contact">Ask about a tech job</a>
-      </div>
-    </div>
-  </section>
   
   <!-- ============================ RECENT WORK (coming soon) ============================ -->
   <section id="gallery" class="section">
@@ -953,10 +785,10 @@ document.addEventListener("click", function (e) {
     <div>
       <p class="foot-head">Divisions</p>
       <ul class="foot-links">
-        <li><a href="#renovation">RC Tally Renovation</a></li>
-        <li><a href="#cleaning">RC Tally Cleaning</a></li>
-        <li><a href="#tech">RC Tally Tech</a></li>
-        <li><a href="founder.html">About the Founder</a></li>
+        <li><a href="renovation">RC Tally Renovation</a></li>
+        <li><a href="cleaning">RC Tally Cleaning</a></li>
+        <li><a href="tech">RC Tally Tech</a></li>
+        <li><a href="founder">About the Founder</a></li>
       </ul>
     </div>
     <div>
