@@ -552,6 +552,15 @@ body{padding-inline:20px}
   .service h3, .service.wide h3{font-size:1.05rem}
   .service p, .service.wide p{font-size:.9rem; line-height:1.45}
 }
+
+/* a last card that would sit alone takes the full row: photo left, text right */
+@media (min-width:561px){
+  .service.full{grid-column:1 / -1; flex-direction:row}
+  .service.full .card-img{flex:0 0 calc(50% - .6rem); width:auto; aspect-ratio:2.77; border-bottom:none; border-right:1px solid var(--line)}
+  .service.full .service-body{flex:1; align-content:center; padding:1.1rem 1.6rem}
+}
+.card-icon{display:grid; place-content:center; background:var(--purple-soft); color:var(--purple)}
+.card-icon svg{width:56px; height:56px}
 </style>
 <script>
 /* light / dark switch: light by default, remembers the visitor's choice */

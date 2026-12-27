@@ -552,6 +552,15 @@ body{padding-inline:20px}
   .service h3, .service.wide h3{font-size:1.05rem}
   .service p, .service.wide p{font-size:.9rem; line-height:1.45}
 }
+
+/* a last card that would sit alone takes the full row: photo left, text right */
+@media (min-width:561px){
+  .service.full{grid-column:1 / -1; flex-direction:row}
+  .service.full .card-img{flex:0 0 calc(50% - .6rem); width:auto; aspect-ratio:2.77; border-bottom:none; border-right:1px solid var(--line)}
+  .service.full .service-body{flex:1; align-content:center; padding:1.1rem 1.6rem}
+}
+.card-icon{display:grid; place-content:center; background:var(--purple-soft); color:var(--purple)}
+.card-icon svg{width:56px; height:56px}
 </style>
 <script>
 /* light / dark switch: light by default, remembers the visitor's choice */
@@ -645,7 +654,7 @@ document.addEventListener("click", function (e) {
         <a class="div-tile div-cleaning" href="#cleaning"><strong>RC Tally Cleaning</strong>
           <span>Homes, offices, medical &amp; spa facilities</span></a>
         <a class="div-tile div-tech" href="#tech"><strong>RC Tally Tech</strong>
-          <span>Computers, networks, church sound &amp; support</span></a>
+          <span>Computers, networks, cameras &amp; church sound</span></a>
       </nav>
     </div>
   </section>
@@ -867,6 +876,18 @@ document.addEventListener("click", function (e) {
             <div class="service-body">
               <h3>Business Tech Support</h3>
               <p>Help with equipment, accounts, and everyday tech problems.</p>
+            </div>
+          </article>
+          <article class="service full">
+            <!-- CAMERA PHOTO: replace this div with <img class="card-img" src="img/tech-cameras.jpg" loading="lazy" alt="..."> -->
+            <div class="card-img card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 17 4.5l2.2 7-13.5 3.8z"/><path d="m19 9.200 2.200-.6M9.500 14.300v3.200a2 2 0 0 1-2 2H4M4 17v5"/><circle cx="15.300" cy="8.700" r="1.200"/></svg></div>
+            <div class="service-body">
+              <h3>Camera Systems</h3>
+              <div class="tags">
+                <span class="tag">Home</span>
+                <span class="tag">Business</span>
+              </div>
+              <p>Security cameras installed, connected, and ready to use.</p>
             </div>
           </article>
       </div>
